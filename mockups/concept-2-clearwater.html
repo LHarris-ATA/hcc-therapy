@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 2 · Clear Water · Harris Counseling & Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12324A; --teal:#1F7A8C; --teal-d:#17606E; --aqua:#E6F2F3; --mist:#F5F9FA;
+    --gold:#E3A857; --ink:#12324A; --muted:#5A6B78; --line:#DCE7EA;
+    --font:"Plus Jakarta Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 var(--font)}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
+  h1{font-size:clamp(2.5rem,5.2vw,4.2rem)} h2{font-size:clamp(1.9rem,3.2vw,2.7rem)} h3{font-size:1.3rem;font-weight:700}
+  p{margin:0 0 1em}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .sample{background:var(--gold);color:var(--navy);text-align:center;font-size:.8rem;padding:6px 10px;font-weight:600}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  .tag::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border:0;cursor:pointer;font-family:var(--font);transition:.2s}
+  .btn:hover{background:var(--teal-d)} .btn.gold{background:var(--gold);color:var(--navy)} .btn.gold:hover{background:#D49640}
+  .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)} .btn.line:hover{background:rgba(255,255,255,.1)}
+
+  .util{background:var(--navy);color:#B9CAD5;font-size:.82rem}
+  .util .wrap{display:flex;justify-content:space-between;height:38px;align-items:center}
+  .util b{color:#fff}
+  header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(--line)}
+  .bar{display:flex;align-items:center;height:76px;gap:36px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+  .mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;letter-spacing:-.04em}
+  .mark i{color:var(--gold);font-style:normal}
+  .logo b{display:block;font-size:1.05rem;line-height:1.1} .logo small{color:var(--muted);font-size:.76rem}
+  nav{display:flex;gap:30px} nav a{text-decoration:none;font-weight:600;font-size:.93rem;color:var(--muted)}
+  nav a:hover,nav a.active{color:var(--teal)}
+
+  /* hero: full-bleed photo */
+  .hero{position:relative;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden;
+    background:linear-gradient(100deg,rgba(18,50,74,.94) 0%,rgba(18,50,74,.75) 45%,rgba(18,50,74,.1) 75%),
+    linear-gradient(180deg,#9CC3CC 0%,#BFD9DC 48%,#5E8F9A 48%,#3E6F7C 64%,#2B5563 100%)}
+  .hero::before{content:"";position:absolute;right:10%;top:16%;width:120px;height:120px;border-radius:50%;background:#F4E2C2;opacity:.9}
+  .hero h1{color:#fff;max-width:14ch}
+  .hero p{font-size:1.2rem;color:#D5E3EA;max-width:44ch}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .photo-tag{position:absolute;right:24px;top:20px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--navy);padding:6px 12px;border-radius:6px}
+
+  .stats{position:relative;margin-top:-56px;z-index:2}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:16px;box-shadow:0 24px 50px -24px rgba(18,50,74,.35);overflow:hidden}
+  .stats .grid div{padding:28px 26px;border-right:1px solid var(--line)} .stats .grid div:last-child{border:0}
+  .stats b{display:block;font-size:1.05rem} .stats span{font-size:.88rem;color:var(--muted)}
+  .stats svg{margin-bottom:10px}
+
+  section{padding:100px 0}
+  .mist{background:var(--mist)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .ph{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#CFE3E6,#9DBFC6 55%,#6E9BA6)}
+  .ph::after{content:attr(data-label);position:absolute;left:14px;bottom:14px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:6px}
+  .ph.person{background:radial-gradient(circle at 50% 36%,#E9CDB0 0 15%,transparent 15.5%),radial-gradient(ellipse at 50% 95%,#1F7A8C 0 40%,transparent 40.5%),linear-gradient(160deg,#E6F2F3,#C9DFE3)}
+  .focus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 30px}
+  .focus div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.95rem}
+  .focus div::before{content:"✓";width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:var(--aqua);color:var(--teal);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+
+  .svc-list{margin-top:40px;border-top:1px solid var(--line)}
+  .svc-row{display:grid;grid-template-columns:90px 1fr 1.3fr 48px;gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:.2s}
+  .svc-row:hover{background:var(--mist);padding-left:16px;padding-right:16px}
+  .svc-row .num{font-size:2.6rem;font-weight:800;color:var(--line);letter-spacing:-.04em}
+  .svc-row:hover .num{color:var(--gold)}
+  .svc-row h3{margin:0;font-size:1.5rem} .svc-row p{margin:0;color:var(--muted)}
+  .arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--teal)}
+  .svc-row:hover .arrow{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+  .step{background:#fff;border-radius:16px;padding:32px;border:1px solid var(--line)}
+  .step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--gold);margin-bottom:16px}
+  .step p{color:var(--muted);margin:0}
+
+  .banner{background:var(--navy);color:#fff;border-radius:22px;padding:60px 64px;display:flex;justify-content:space-between;align-items:center;gap:30px;position:relative;overflow:hidden}
+  .banner::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(227,168,87,.15)}
+  .banner h2{color:#fff;margin-bottom:.25em} .banner p{color:#B9CAD5;margin:0}
+
+  /* inner pages */
+  .phead{background:var(--navy);color:#fff;padding:76px 0 70px}
+  .phead h1{color:#fff;margin:0} .phead p{color:#B9CAD5;max-width:60ch;margin:14px 0 0;font-size:1.1rem}
+  .phead .tag{color:var(--gold)}
+  .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:28px}
+  .timeline div{position:relative;margin-bottom:24px}
+  .timeline div::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+  .timeline b{display:block} .timeline span{color:var(--muted);font-size:.92rem}
+  .pills{display:flex;flex-wrap:wrap;gap:8px} .pills span{background:var(--aqua);color:var(--teal-d);border-radius:8px;padding:6px 12px;font-weight:600;font-size:.88rem}
+  .svc-detail{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .sd{border:1px solid var(--line);border-radius:18px;padding:36px;position:relative;overflow:hidden}
+  .sd::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--teal)}
+  .sd:nth-child(2)::before{background:var(--gold)} .sd:nth-child(3)::before{background:var(--navy)} .sd:nth-child(4)::before{background:#6FA8B3}
+  .sd ul{padding:0;list-style:none;margin:16px 0 0} .sd li{padding:8px 0;border-top:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+  .sd .meta{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap} .sd .meta span{font-size:.78rem;font-weight:700;color:var(--teal);background:var(--aqua);padding:4px 10px;border-radius:99px}
+
+  .faqgrid{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+  .faqside{position:sticky;top:110px;background:var(--mist);border-radius:16px;padding:28px}
+  .faqside p{font-size:.92rem;color:var(--muted)}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;padding:24px 40px 24px 0;font-weight:700;font-size:1.1rem;position:relative}
+  summary::after{content:"";position:absolute;right:6px;top:30px;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg);transition:.2s}
+  details[open] summary::after{transform:rotate(225deg);top:34px}
+  details p{color:var(--muted);padding-bottom:12px}
+
+  .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:36px}
+  .tabs button{font:inherit;font-weight:700;background:none;border:0;padding:12px 18px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button.on{color:var(--teal);border-color:var(--teal)}
+  .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .bk .cv{aspect-ratio:2/3;border-radius:6px 12px 12px 6px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-weight:800;font-size:1.05rem;line-height:1.2;box-shadow:inset 8px 0 0 rgba(0,0,0,.12),0 16px 30px -16px rgba(18,50,74,.5);margin-bottom:14px}
+  .bk .cv small{font-weight:500;font-size:.75rem;opacity:.85}
+  .bk b{display:block} .bk span{font-size:.88rem;color:var(--muted)}
+  .list a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+  .list a span{color:var(--muted);font-weight:500}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+  .book-card{background:var(--navy);color:#fff;border-radius:20px;padding:36px;margin-bottom:24px}
+  .book-card h3{color:#fff} .book-card p{color:#B9CAD5}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+  .slots span{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px;text-align:center;font-size:.82rem}
+  .slots span.pick{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+  .detail{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .detail .i{width:44px;height:44px;border-radius:12px;background:var(--aqua);display:grid;place-items:center;flex:0 0 44px}
+  .detail b{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  form{border:1px solid var(--line);border-radius:20px;padding:40px;box-shadow:0 30px 60px -40px rgba(18,50,74,.4)}
+  label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin-bottom:18px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--aqua)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .seg{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .seg label{font-weight:600;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;margin:0}
+  .seg input{display:none} .seg input:checked+label{border-color:var(--teal);background:var(--aqua);color:var(--teal-d)}
+  .note{font-size:.8rem;color:var(--muted)}
+
+  footer{background:#0C2537;color:#9DB2C0;padding:70px 0 30px;font-size:.92rem}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+  footer h4{color:#fff;margin:0 0 14px;font-size:.95rem}
+  footer a{display:block;text-decoration:none;margin:6px 0} footer a:hover{color:#fff}
+  .alert{margin-top:44px;background:rgba(227,168,87,.12);border:1px solid rgba(227,168,87,.35);color:#E9D2AE;border-radius:12px;padding:16px 20px;font-size:.85rem}
+  .copy{margin-top:22px;font-size:.8rem}
+  [hidden]{display:none!important}
+
+  @media(max-width:900px){
+    nav,.util{display:none} header .btn{padding:11px 16px;font-size:.85rem;white-space:nowrap} .logo small{display:none} .hero::before,.photo-tag{display:none} .hero{background:linear-gradient(rgba(18,50,74,.88),rgba(18,50,74,.88)),linear-gradient(180deg,#9CC3CC,#2B5563)} .stats .grid{grid-template-columns:1fr} .split,.faqgrid,.contact-grid,.svc-detail{grid-template-columns:1fr}
+    .shelf,.fgrid{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr}
+    .svc-row{grid-template-columns:60px 1fr 48px} .svc-row p{display:none} .banner{flex-direction:column;align-items:flex-start;padding:40px}
+    .faqside{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="sample">Design concept 2 of 3 · “Clear Water” · sample copy and photo placeholders, not final content</div>
+<div class="util"><div class="wrap"><span>In-person in Richardson · Telehealth across Texas</span><span>Call <b>(214) 810-4667</b></span></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home"><span class="mark">H<i>c</i></span><span><b>Harris Counseling &amp; Consulting</b><small>Findley Harris, MS, LPC-S</small></span></a>
+    <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#resources">Resources</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="#contact">Book a Consult</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-page="home">
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag" style="color:var(--gold)">Harris Counseling &amp; Consulting</span>
+      <h1>Find clarity. Feel like yourself again.</h1>
+      <p>Thoughtful, evidence-based counseling for adults and teens in Richardson and across Texas, plus supervision and training for fellow clinicians.</p>
+      <div class="actions"><a class="btn gold" href="#contact">Schedule a free consultation →</a><a class="btn line" href="#services">Explore services</a></div>
+    </div>
+    <span class="photo-tag">Full-width photo · landscape or office</span>
+  </div>
+
+  <div class="stats"><div class="wrap"><div class="grid">
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F7A8C" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><b>LPC-Supervisor</b><span>Texas License #81406</span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F7A8C" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg><b>Telehealth</b><span>Secure video, anywhere in TX</span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F7A8C" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Richardson office</b><span>Arapaho Rd, near 75</span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F7A8C" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><b>Now accepting</b><span>New clients this month</span></div>
+  </div></div></div>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <span class="tag">Who I help</span>
+        <h2>Support for the moments that feel too big to carry alone.</h2>
+        <p style="color:var(--muted)">I work with adults and adolescents who feel stuck, overwhelmed, or ready for something to change. We'll work together with practical, proven tools, at a pace that feels right for you.</p>
+        <div class="focus"><div>Anxiety &amp; panic</div><div>Depression</div><div>Life &amp; career transitions</div><div>Relationship concerns</div><div>Grief &amp; loss</div><div>Stress &amp; burnout</div></div>
+        <a class="btn" href="#about">More about my approach</a>
+      </div>
+      <div class="ph person" style="height:520px" data-label="Photo · Findley headshot"></div>
+    </div>
+  </section>
+
+  <section class="mist">
+    <div class="wrap">
+      <span class="tag">Services</span><h2>How we can work together</h2>
+      <div class="svc-list">
+        <a class="svc-row" href="#services"><span class="num">01</span><h3>Individual Therapy</h3><p>Personalized one-on-one sessions in person or by telehealth.</p><span class="arrow">→</span></a>
+        <a class="svc-row" href="#services"><span class="num">02</span><h3>Group Therapy</h3><p>Small, focused groups for connection and shared growth.</p><span class="arrow">→</span></a>
+        <a class="svc-row" href="#services"><span class="num">03</span><h3>Supervision &amp; Consultation</h3><p>LPC-S supervision for Associates and consultation for clinicians.</p><span class="arrow">→</span></a>
+        <a class="svc-row" href="#services"><span class="num">04</span><h3>Speaking Engagements</h3><p>Talks and workshops on mental health for your group or event.</p><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="tag">Getting started</span><h2>Three simple steps</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Reach out</h3><p>Book online or send a message. I'll respond within one business day.</p></div>
+        <div class="step"><b>2</b><h3>Free 15-min consult</h3><p>A quick call to talk about what you're looking for and whether we're a fit.</p></div>
+        <div class="step"><b>3</b><h3>First session</h3><p>We'll get to know each other and map out goals together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0"><div class="wrap"><div class="banner"><div><h2>Ready when you are.</h2><p>Schedule your free consultation today. It's the easiest first step.</p></div><a class="btn gold" href="#contact">Book now →</a></div></div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-page="about" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">About</span><h1>Findley Harris, MS, LPC-S</h1><p>Counselor, supervisor, and founder of Harris Counseling &amp; Consulting, PLLC.</p></div></div>
+  <section><div class="wrap split" style="align-items:start">
+    <div class="ph person" style="height:560px" data-label="Photo · professional portrait"></div>
+    <div>
+      <span class="tag">My approach</span>
+      <h2>Practical, honest, and on your side.</h2>
+      <p>[Sample copy] I believe therapy works best when it feels like a real partnership. I'll bring structure and proven tools; you bring your experience and goals. Together we'll figure out what's getting in the way and what helps you move forward.</p>
+      <p>I draw from CBT, ACT, and person-centered therapy, adapting to what each client needs rather than following a one-size-fits-all model.</p>
+      <h3 style="margin-top:32px">Education &amp; training</h3>
+      <div class="timeline">
+        <div><b>Licensed Professional Counselor-Supervisor</b><span>Texas State Board · License #81406</span></div>
+        <div><b>Master of Science, [Counseling program]</b><span>[University], [Year]</span></div>
+        <div><b>[Previous role / clinical setting]</b><span>[Organization], [Years]</span></div>
+        <div><b>[Certifications or specialized training]</b><span>[e.g., EMDR, Gottman, TF-CBT]</span></div>
+      </div>
+      <h3>Modalities</h3>
+      <div class="pills"><span>Cognitive Behavioral Therapy</span><span>Acceptance &amp; Commitment</span><span>Person-Centered</span><span>Mindfulness</span><span>Solution-Focused</span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- SERVICES -->
+<div data-page="services" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">Services</span><h1>Services &amp; offerings</h1><p>Care for individuals and groups, plus professional support for clinicians and organizations.</p></div></div>
+  <section><div class="wrap svc-detail">
+    <div class="sd"><h3>Individual Therapy</h3><div class="meta"><span>50 min</span><span>In person</span><span>Telehealth</span></div><p style="margin-top:14px;color:var(--muted)">Focused, personalized sessions to work through what's weighing on you and build skills that last.</p><ul><li>Anxiety, panic &amp; worry</li><li>Depression &amp; mood</li><li>Life transitions &amp; identity</li><li>Relationships &amp; boundaries</li></ul></div>
+    <div class="sd"><h3>Group Therapy</h3><div class="meta"><span>90 min</span><span>6–8 members</span><span>Weekly</span></div><p style="margin-top:14px;color:var(--muted)">Theme-based groups that offer connection, perspective, and practice in a supportive setting.</p><ul><li>[Group name: day, time, start date]</li><li>[Group name: day, time, start date]</li><li>Brief screening call before joining</li></ul></div>
+    <div class="sd"><h3>Supervision &amp; Consultation</h3><div class="meta"><span>LPC-S</span><span>Individual / group</span></div><p style="margin-top:14px;color:var(--muted)">Supportive, growth-oriented supervision for LPC Associates, and consultation for licensed professionals.</p><ul><li>LPC Associate supervision toward full licensure</li><li>Case consultation &amp; clinical support</li><li>Guidance for starting a private practice</li></ul></div>
+    <div class="sd"><h3>Speaking Engagements</h3><div class="meta"><span>Keynotes</span><span>Workshops</span><span>Trainings</span></div><p style="margin-top:14px;color:var(--muted)">Engaging presentations on mental health for schools, faith communities, workplaces, and conferences.</p><ul><li>Managing stress &amp; preventing burnout</li><li>Mental health in the workplace</li><li>[Signature topic]</li></ul></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="banner"><div><h2>Have a question about services?</h2><p>I'm happy to help you figure out the best fit.</p></div><a class="btn gold" href="#contact">Contact me →</a></div></div></section>
+</div>
+
+<!-- FAQ -->
+<div data-page="faq" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">FAQ</span><h1>Frequently asked questions</h1><p>Practical answers about fees, scheduling, and what to expect.</p></div></div>
+  <section><div class="wrap faqgrid">
+    <aside class="faqside"><h3>Still have questions?</h3><p>Reach out anytime. A free 15-minute consult is a great place to ask anything.</p><a class="btn" href="#contact">Contact me</a></aside>
+    <div>
+      <details open><summary>How much does a session cost?</summary><p>[Sample] Individual sessions are $[X]. Group sessions are $[X]. Supervision rates available on request.</p></details>
+      <details><summary>Do you accept insurance?</summary><p>[Sample] I'm currently an out-of-network provider and can provide superbills for possible reimbursement.</p></details>
+      <details><summary>Do you see clients online?</summary><p>Yes. Secure telehealth is available for anyone located in Texas at the time of the session.</p></details>
+      <details><summary>What ages do you work with?</summary><p>[Sample] I work with adults and adolescents ages 14 and up.</p></details>
+      <details><summary>What's your cancellation policy?</summary><p>[Sample] Please give at least 24 hours' notice to cancel or reschedule to avoid a late-cancellation fee.</p></details>
+      <details><summary>Is therapy confidential?</summary><p>Yes, with limited legal exceptions that we'll review together at your first session.</p></details>
+      <details><summary>What is a Good Faith Estimate?</summary><p>If you're paying out of pocket, the No Surprises Act gives you the right to a Good Faith Estimate of expected costs, provided before services begin.</p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- RESOURCES -->
+<div data-page="resources" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">Resources</span><h1>Recommended resources</h1><p>Books, podcasts, and support lines I often recommend.</p></div></div>
+  <section><div class="wrap">
+    <div class="tabs"><button class="on" data-tab="books">Books</button><button data-tab="pods">Podcasts &amp; apps</button><button data-tab="crisis">Crisis support</button></div>
+    <div data-panel="books" class="shelf">
+      <div class="bk"><div class="cv" style="background:#1F7A8C">The Body Keeps the Score<small>Bessel van der Kolk</small></div><b>The Body Keeps the Score</b><span>Trauma &amp; healing</span></div>
+      <div class="bk"><div class="cv" style="background:#12324A">Feeling Good<small>David D. Burns</small></div><b>Feeling Good</b><span>Depression &amp; CBT</span></div>
+      <div class="bk"><div class="cv" style="background:#E3A857;color:#12324A">The Happiness Trap<small>Russ Harris</small></div><b>The Happiness Trap</b><span>ACT &amp; anxiety</span></div>
+      <div class="bk"><div class="cv" style="background:#6FA8B3">Hold Me Tight<small>Sue Johnson</small></div><b>Hold Me Tight</b><span>Relationships</span></div>
+      <div class="bk"><div class="cv" style="background:#3B5B6E">Self-Compassion<small>Kristin Neff</small></div><b>Self-Compassion</b><span>Self-worth</span></div>
+      <div class="bk"><div class="cv" style="background:#17606E">Man's Search for Meaning<small>Viktor Frankl</small></div><b>Man's Search for Meaning</b><span>Purpose &amp; meaning</span></div>
+      <div class="bk"><div class="cv" style="background:#C98B3E">The Gifts of Imperfection<small>Brené Brown</small></div><b>The Gifts of Imperfection</b><span>Shame &amp; worth</span></div>
+      <div class="bk"><div class="cv" style="background:#0C2537">[Your pick]<small>[Author]</small></div><b>[Book title]</b><span>[Topic]</span></div>
+    </div>
+    <div data-panel="pods" class="list" hidden>
+      <a href="#resources">[Podcast name] <span>Topic · Why I recommend it</span></a>
+      <a href="#resources">[Podcast name] <span>Topic · Why I recommend it</span></a>
+      <a href="#resources">[Mindfulness app] <span>Guided meditation</span></a>
+    </div>
+    <div data-panel="crisis" class="list" hidden>
+      <a href="#resources">988 Suicide &amp; Crisis Lifeline <span>Call or text 988</span></a>
+      <a href="#resources">Crisis Text Line <span>Text HOME to 741741</span></a>
+      <a href="#resources">Emergency <span>Call 911 or go to the nearest ER</span></a>
+      <a href="#resources">NAMI HelpLine <span>1-800-950-6264</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div data-page="contact" hidden>
+  <div class="phead"><div class="wrap"><span class="tag">Contact</span><h1>Get in touch</h1><p>Book a free consultation or send a message. I'll respond within one business day.</p></div></div>
+  <section><div class="wrap contact-grid">
+    <div>
+      <div class="book-card">
+        <h3>Book a free 15-minute consult</h3>
+        <p>Pick a time that works for you.</p>
+        <div class="slots"><span>Tue 10:00</span><span class="pick">Tue 2:30</span><span>Wed 9:00</span><span>Wed 4:00</span><span>Thu 11:30</span><span>Fri 1:00</span></div>
+        <a class="btn gold" href="#contact" onclick="alert('Future: live calendar booking (SimplePractice, Calendly, Google Calendar, etc.)');return false">Confirm time →</a>
+        <p class="note" style="color:#8FA6B5;margin:14px 0 0">Preview of a future synced-calendar widget</p>
+      </div>
+      <div class="detail"><span class="i">📞</span><div><b>Phone</b>(214) 810-4667</div></div>
+      <div class="detail"><span class="i">📍</span><div><b>Office</b>1101 E Arapaho Rd, Suite 205, Richardson, TX 75081</div></div>
+      <div class="detail"><span class="i">🕒</span><div><b>Hours</b>[Mon–Thu 9–7 · Fri 9–1]</div></div>
+    </div>
+    <form onsubmit="event.preventDefault();this.innerHTML='<h2>Message sent ✓</h2><p>(Mockup only: on the real site this would go to Findley’s inbox.)</p>'">
+      <h2 style="font-size:1.8rem">Send a message</h2>
+      <div class="row"><div><label>Name</label><input required></div><div><label>Email</label><input type="email" required></div></div>
+      <div class="row"><div><label>Phone</label><input type="tel"></div><div><label>Service</label><select><option>Individual therapy</option><option>Group therapy</option><option>Supervision / consultation</option><option>Speaking</option><option>Other</option></select></div></div>
+      <label>Preferred format</label>
+      <div class="seg"><input type="radio" name="f" id="f1" checked><label for="f1">In person</label><input type="radio" name="f" id="f2"><label for="f2">Telehealth</label><input type="radio" name="f" id="f3"><label for="f3">No preference</label></div>
+      <label>Message</label><textarea rows="5"></textarea>
+      <p class="note">Please avoid sharing sensitive health information. Email isn't always secure.</p>
+      <button class="btn" type="submit">Send message →</button>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#home" style="color:#fff"><span class="mark" style="background:var(--teal)">H<i>c</i></span><span><b>Harris Counseling &amp; Consulting</b></span></a><p style="margin-top:14px">Findley Harris, MS, LPC-Supervisor<br>Texas License #81406</p></div>
+    <div><h4>Practice</h4><a href="#about">About</a><a href="#services">Services</a><a href="#faq">FAQ</a></div>
+    <div><h4>Support</h4><a href="#resources">Resources</a><a href="#contact">Contact</a><a href="#contact">Book a consult</a></div>
+    <div><h4>Office</h4><p>1101 E Arapaho Rd, Ste 205<br>Richardson, TX 75081<br>(214) 810-4667</p></div>
+  </div>
+  <div class="alert"><b>Not for emergencies.</b> Harris Counseling &amp; Consulting does not offer emergency care. If you are in crisis, call 911 or 988, or go to your nearest emergency room or psychiatric urgent care.</div>
+  <div class="copy">© 2026 Harris Counseling &amp; Consulting, PLLC</div>
+</div></footer>
+
+<script>
+  function show(){
+    const id=(location.hash||'#home').slice(1);
+    const pages=[...document.querySelectorAll('[data-page]')];
+    const target=pages.some(p=>p.dataset.page===id)?id:'home';
+    pages.forEach(p=>p.hidden=p.dataset.page!==target);
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+target));
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',show); show();
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+  });
+  document.querySelectorAll('.slots span').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slots span').forEach(x=>x.classList.remove('pick'));s.classList.add('pick')});
+</script>
+</body>
+</html>
